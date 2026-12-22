@@ -45,7 +45,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(21,23,28,.9);backdrop-fi
 .stack img:nth-child(2){left:26%;top:6px;transform:rotate(2deg)}
 .stack img:nth-child(3){left:44%;top:36px;transform:rotate(10deg)}
 @media (max-width:860px){.top{grid-template-columns:1fr;padding-top:40px}.stack{height:230px;max-width:340px}.stack img{width:44%}}
-@media (max-width:560px){.bar nav a:first-child{display:none}}
+.menu-btn{display:none}
+@media (max-width:900px){
+.menu-btn{display:inline-flex;align-items:center;background:none;border:1px solid var(--line);color:var(--paper);border-radius:999px;padding:9px 16px;font:700 15px Figtree,sans-serif;cursor:pointer}
+.bar nav.gnav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink2);padding:6px 20px 16px;border-bottom:1px solid var(--line);font-size:17px}
+.bar nav.gnav.open{display:flex}
+.bar nav.gnav a{padding:14px 0;border-bottom:1px solid var(--line)}
+}
 
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:8px 0 48px}
 .how div{background:var(--ink2);padding:20px 22px}
@@ -202,10 +208,13 @@ footer p{max-width:none}
     <svg width="30" height="30" viewBox="0 0 118 118" aria-hidden="true"><rect x="8" y="14" width="96" height="96" rx="30" fill="none" stroke="#8A94A6" stroke-width="10"/><rect x="37" y="45" width="12" height="32" rx="6" fill="#EEF1F5"/><rect x="63" y="45" width="12" height="32" rx="6" fill="#EEF1F5"/><circle cx="98" cy="20" r="18" fill="#15171C"/><circle cx="98" cy="20" r="13" fill="#FFB547"/></svg>
     <span>crew<b>55</b></span>
   </a>
-  <nav aria-label="Páginas">
-    <a href="./">Estúdio Crew55</a>
-    <a href="infoprodutos.html" aria-current="page">Materiais para imprimir</a>
-    <a href="./#sites">Sites e sistemas</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="gnav" id="nav" aria-label="Páginas">
+    <a href="./">Início</a>
+    <a href="estudio.html">Estúdio</a>
+    <a href="infoprodutos.html" aria-current="page">Materiais</a>
+    <a href="sites.html">Sites e sistemas</a>
+    <a href="ia.html">IA e automações</a>
   </nav>
 </div>
 </header>
@@ -373,7 +382,7 @@ footer p{max-width:none}
 
 <footer>
 <div class="wrap">
-  <p>© 2026 Crew55 · Pagamento processado pela Kiwify · Contato: crew55012@gmail.com · Instagram @crew55.io · <a href="./#privacidade">Privacidade</a></p>
+  <p>© 2026 Crew55 · Pagamento processado pela Kiwify · Contato: crew55012@gmail.com · Instagram @crew55.io · <a href="estudio.html#privacidade">Privacidade</a></p>
 </div>
 </footer>
 
@@ -586,7 +595,7 @@ $('osGo').onclick=porLugar;$('osPlace').addEventListener('keydown',function(e){i
 render();
 </script>
 <div class="cookie" id="cookie" role="dialog" aria-label="Aviso de cookies">
-  Usamos o Microsoft Clarity para entender como o site é usado (gravações de sessão e mapas de calor anônimos, sem gravar campos de formulário). Só com o seu consentimento. <a href="./#privacidade">Privacidade</a>. Você aceita?
+  Usamos o Microsoft Clarity para entender como o site é usado (gravações de sessão e mapas de calor anônimos, sem gravar campos de formulário). Só com o seu consentimento. <a href="estudio.html#privacidade">Privacidade</a>. Você aceita?
   <div><button type="button" id="ckNo">Recusar</button><button type="button" class="ok" id="ckOk">Aceitar</button></div>
 </div>
 <script>
@@ -607,6 +616,11 @@ render();
   document.getElementById('ckOk').onclick=function(){set('yes');box.classList.remove('show');loadClarity()};
   document.getElementById('ckNo').onclick=function(){set('no');box.classList.remove('show')};
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('nav');if(!b)return;
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
 </script>
 </body>
 </html>
