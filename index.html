@@ -45,7 +45,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(21,23,28,.86);backdrop-f
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
 .logo b{color:var(--amb)}
 .nav{display:flex;gap:26px;align-items:center;font-size:15px}
-.nav a{text-decoration:none;color:var(--steel)}
+.nav a{text-decoration:none;color:var(--steel);white-space:nowrap}
+@media (max-width:1180px){.nav{gap:16px;font-size:14px}.nav .langs{margin-left:0}}
+@media (max-width:1040px){.nav a[href="#duvidas"],.nav a[href="#recursos"]{display:none}}
 .nav a:hover{color:var(--paper)}
 .nav .btn{padding:12px 20px;font-size:15px;color:var(--ink)}
 @media (max-width:820px){.nav a:not(.btn){display:none}}
@@ -80,6 +82,40 @@ header{position:sticky;top:0;z-index:20;background:rgba(21,23,28,.86);backdrop-f
 .clip h3{margin-top:14px;font-size:17px}
 .clip p{font-size:15px;color:var(--steel);margin-top:4px}
 @media (max-width:980px){.reel{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.clip{scroll-snap-align:start}}
+
+/* o que a Crew55 faz + sites e sistemas */
+.hub{padding:56px 0 0}
+.hub h2{font-size:clamp(24px,3.2vw,34px);max-width:none;margin-bottom:26px}
+.hub-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.hub-grid a{display:flex;flex-direction:column;gap:6px;padding:24px 24px 24px 0;text-decoration:none;color:inherit}
+.hub-grid a + a{padding-left:24px;border-left:1px solid var(--line)}
+.hub-grid h3{font-size:19px}
+.hub-grid p{color:#C9CED8;font-size:15px;line-height:1.5}
+.hub-grid span{margin-top:auto;padding-top:8px;color:var(--amb);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.hub-grid a:hover span{color:var(--amb2)}
+@media (max-width:900px){.hub-grid{grid-template-columns:1fr 1fr}.hub-grid a,.hub-grid a + a{padding:22px 16px 22px 0;border-left:0;border-bottom:1px solid var(--line)}.hub-grid a:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
+@media (max-width:560px){.hub-grid{grid-template-columns:1fr}.hub-grid a,.hub-grid a:nth-child(even){padding:20px 0;border-left:0}}
+.sites{background:linear-gradient(180deg,#111318,var(--ink))}
+.sites-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.sites-top h2{max-width:14ch}
+.sites-top .lede{color:#C9CED8;margin-top:18px;max-width:46ch}
+.sites-cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:30px}
+.sites-cta .num{color:var(--steel);font-size:15px}
+.sites-cta .num b{color:var(--paper)}
+.svc{border-top:1px solid var(--line)}
+.svc div{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;column-gap:14px}
+.svc div::before{content:"";width:10px;height:10px;margin-top:9px;border-radius:3px;background:var(--amb)}
+.svc h3{font-size:19px}
+.svc p{grid-column:2;color:#C9CED8;font-size:16px;margin-top:4px}
+.sites-flow{margin-top:72px}
+.sites-flow h3{font-size:22px;margin-bottom:6px}
+.sites-flow .muted{font-size:15px}
+.sites-flow .steps{grid-template-columns:repeat(4,1fr);margin-top:26px}
+.sites-flow .step .n{font-size:40px;margin-bottom:12px}
+.sites-flow .step h3{font-size:18px;margin:0}
+@media (max-width:980px){.sites-flow .steps{grid-template-columns:1fr 1fr}.sites-flow .step{padding:24px 20px 0 0}.sites-flow .step + .step{padding-left:0;border-left:0;border-top:0}.sites-flow .step:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}}
+@media (max-width:820px){.sites-top{grid-template-columns:1fr;gap:36px}}
+@media (max-width:560px){.sites-flow .steps{grid-template-columns:1fr}.sites-flow .step,.sites-flow .step:nth-child(even){padding:22px 0;border-left:0;border-top:1px solid var(--line)}}
 
 /* passos */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
@@ -292,6 +328,7 @@ html:not([lang="pt-BR"]) .nav .nav-mat{display:none!important}
     <a href="#oferta">Preço</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="#suporte">Suporte</a>
+    <a class="nav-mat" href="#sites">Sites e sistemas</a>
     <a class="nav-mat" href="infoprodutos.html">Outros produtos</a>
     <div class="langs" role="group" aria-label="Idioma">
       <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009C3B"/><path d="M15 2.5 27 10.5 15 18.5 3 10.5z" fill="#FFDF00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/></svg></button>
@@ -327,6 +364,18 @@ html:not([lang="pt-BR"]) .nav .nav-mat{display:none!important}
       <video src="no-celular.mp4" poster="no-celular.jpg" data-lazyplay muted loop playsinline preload="none" aria-label="Vídeo feito no celular pelo Estúdio Crew55"></video>
       <span class="tag">Feito com IA</span>
     </div>
+  </div>
+</div>
+</section>
+
+<section class="hub br-only" id="crew55" aria-labelledby="hubT">
+<div class="wrap">
+  <h2 id="hubT">O que a Crew55 faz</h2>
+  <div class="hub-grid">
+    <a href="#como"><h3>Estúdio Crew55</h3><p>Vídeos com IA para TikTok, Reels e Shorts, no PC e no celular.</p><span>Ver o Estúdio</span></a>
+    <a href="infoprodutos.html"><h3>Materiais para imprimir</h3><p>PDFs de colorir, atividades e kits de Natal para baixar e imprimir.</p><span>Ver os materiais</span></a>
+    <a href="#sites"><h3>Sites e sistemas</h3><p>Sites, lojas virtuais e sistemas sob medida para comércio, serviços e e-commerce.</p><span>Ver o que fazemos</span></a>
+    <a href="#sites"><h3>IA e automações</h3><p>Agentes de IA, autoatendimento e rotinas automáticas para a sua empresa.</p><span>Ver como funciona</span></a>
   </div>
 </div>
 </section>
@@ -555,6 +604,39 @@ html:not([lang="pt-BR"]) .nav .nav-mat{display:none!important}
 </div>
 </section>
 
+<section class="sites br-only" id="sites" aria-labelledby="sitesT">
+<div class="wrap">
+  <div class="sites-top">
+    <div>
+      <h2 id="sitesT">Sites e sistemas para a sua empresa</h2>
+      <p class="lede">A Crew55 também desenvolve para quem vende e atende. Do site simples ao sistema sob medida, com IA nos pontos em que ela poupa tempo da sua equipe.</p>
+      <div class="sites-cta">
+        <a class="btn btn-buy" id="waSites" href="https://wa.me/551151923647?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Crew55%20e%20quero%20um%20or%C3%A7amento%20de%20site%20ou%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        <span class="num">WhatsApp comercial: <b>(11) 5192-3647</b></span>
+      </div>
+    </div>
+    <div class="svc">
+      <div><h3>Site para empresa</h3><p>Institucional, rápido no celular, com botão de WhatsApp, mapa e formulário de contato.</p></div>
+      <div><h3>Loja virtual e e-commerce</h3><p>Catálogo, carrinho, Pix e cartão, cálculo de frete e painel para acompanhar os pedidos.</p></div>
+      <div><h3>Páginas de venda</h3><p>Páginas para campanhas e lançamentos, com medição para você saber de onde vêm os clientes.</p></div>
+      <div><h3>Sistemas sob medida</h3><p>Agendamento, pedidos, cadastros, painéis e área do cliente, feitos para o jeito que você trabalha.</p></div>
+      <div><h3>Agentes de IA e autoatendimento</h3><p>Atendem clientes no WhatsApp e no site, tiram dúvidas, anotam pedidos e passam para uma pessoa quando for preciso.</p></div>
+      <div><h3>Automações</h3><p>Ligam planilhas, e-mail, pagamentos e sistemas para tirar do caminho as tarefas repetidas.</p></div>
+    </div>
+  </div>
+  <div class="sites-flow">
+    <h3>Como funciona</h3>
+    <p class="muted">Orçamento sem compromisso. Você sabe o que será feito, o prazo e o valor antes de começar.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Conversa</h3><p>Você conta o que precisa pelo WhatsApp. A gente tira as dúvidas e entende o seu negócio.</p></div>
+      <div class="step"><div class="n">2</div><h3>Proposta</h3><p>Você recebe por escrito o que será entregue, o prazo e o valor.</p></div>
+      <div class="step"><div class="n">3</div><h3>Desenvolvimento</h3><p>Você acompanha e aprova por etapas, vendo o trabalho andar.</p></div>
+      <div class="step"><div class="n">4</div><h3>No ar e suporte</h3><p>Publicamos o projeto e seguimos por perto para ajustes e dúvidas.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <section class="lead br-only" id="gratis">
 <div class="wrap"><div class="lead-box">
   <h2>Quer testar de graça? Vagas para os 100 primeiros</h2>
@@ -608,7 +690,7 @@ html:not([lang="pt-BR"]) .nav .nav-mat{display:none!important}
 <footer>
 <div class="wrap">
   <div class="cols">
-    <div><h4>Crew55</h4><p>Pagamento processado pela Kiwify. Contato: crew55012@gmail.com · Instagram @crew55.io. Veja também os <a href="infoprodutos.html">materiais para imprimir</a>.</p></div>
+    <div><h4>Crew55</h4><p>Pagamento processado pela Kiwify. Contato: crew55012@gmail.com · Instagram @crew55.io. Veja também os <a href="infoprodutos.html">materiais para imprimir</a> e os <a href="#sites">sites e sistemas</a>. Comercial (sites e sistemas): WhatsApp <a href="https://wa.me/551151923647?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Crew55%20e%20quero%20um%20or%C3%A7amento%20de%20site%20ou%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener">(11) 5192-3647</a>.</p></div>
     <div id="privacidade"><h4>Privacidade</h4><p>Coletamos só o necessário para vender, entregar e dar suporte. No cadastro grátis, usamos nome, e-mail e WhatsApp para enviar o seu link de acesso e comunicar novidades do produto. O pagamento é tratado pela Kiwify; não vemos dados do cartão. Pixels de Meta e Google medem anúncios só com o seu consentimento. Usamos o Microsoft Clarity para entender como o site é usado (gravações de sessão e mapas de calor anônimos). Campos de formulário, como nome, e-mail e WhatsApp, são mascarados e não são gravados. Isso só ocorre se você aceitar os cookies. Não vendemos seus dados. Peça acesso, correção ou exclusão em crew55012@gmail.com. No PC, o software roda no seu computador e não envia seus vídeos para nós. Ao usar IAs online com a sua chave, como o Gemini, os dados vão ao provedor escolhido.</p></div>
     <div><h4>Termos</h4><p>O suporte é vitalício e vale enquanto o Estúdio Crew55 existir. Licença pessoal para 1 computador com Windows; troca de PC pelo suporte. O uso no celular segue as regras da sua compra. É proibido revender ou compartilhar a chave. Você é responsável pelo conteúdo que cria e por marcá-lo como gerado por IA quando a plataforma exigir. IAs online opcionais são cobradas pelos provedores. Você pode desistir da compra em até 7 dias (direito de arrependimento, art. 49 do CDC). Não há promessa de resultados, ganhos ou alcance.</p></div>
   </div>
@@ -734,11 +816,13 @@ html:not([lang="pt-BR"]) .nav .nav-mat{display:none!important}
   });
 })();
 
+/* WhatsApp comercial: mede o clique (Meta, só se o pixel estiver carregado) */
+(function(){var a=document.getElementById('waSites');if(a)a.addEventListener('click',function(){try{if(window.fbq)fbq('track','Contact',{content_name:'Sites e sistemas'})}catch(_){}})})();
 /* barra de compra no celular */
 (function(){
-  var d=document.getElementById('dock'), o=document.getElementById('oferta');
+  var d=document.getElementById('dock'), o=document.getElementById('oferta'), st=document.getElementById('sites');
   window.addEventListener('scroll',function(){
-    var r=o.getBoundingClientRect(), inOffer=r.top<innerHeight&&r.bottom>0;
+    var r=o.getBoundingClientRect(), q=st.getBoundingClientRect(), inOffer=(r.top<innerHeight&&r.bottom>0)||(q.top<innerHeight&&q.bottom>0);
     d.classList.toggle('show',scrollY>innerHeight*.8&&!inOffer);
   },{passive:true});
 })();
